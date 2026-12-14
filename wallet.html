@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BETTER TOGETHER. — Wallet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='9' fill='%234A6958'/%3E%3Ccircle cx='13' cy='16' r='5.5' stroke='%23F2F4F0' stroke-width='2.2'/%3E%3Ccircle cx='19' cy='16' r='5.5' stroke='%23A5C9B4' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='1.7' fill='%23F2F4F0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="wallet">
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container main-content">
+    <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite">
+      <span id="feedback-message"></span>
+      <button type="button" id="feedback-close" class="feedback-close" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <section class="app-section" aria-labelledby="wallet-heading">
+      <header class="page-hero">
+        <div class="page-hero-title">
+          <span class="eyebrow-label"><span class="accent-dot" aria-hidden="true"></span>02 / Credit Ledger</span>
+          <h2 id="wallet-heading" class="editorial-heading">Credit <em>Wallet</em></h2>
+        </div>
+        <div class="page-hero-meta">
+          <p class="section-desc">Every balance is reconciled directly from ten starting credits plus signed booking, refund, and teaching entries.</p>
+        </div>
+      </header>
+
+      <div class="card wallet-summary-bar">
+        <div class="wallet-summary-main">
+          <span class="summary-eyebrow">Active Member · <strong id="wallet-member-name"></strong></span>
+          <strong id="wallet-current-balance" class="wallet-balance-hero">10 credits</strong>
+        </div>
+        <div class="wallet-summary-breakdown">
+          <div class="wallet-metric"><span>Starting</span><strong id="wallet-starting-credits">10</strong></div>
+          <div class="wallet-metric"><span>Earned</span><strong id="wallet-total-earned">0 cr</strong></div>
+          <div class="wallet-metric"><span>Spent</span><strong id="wallet-total-spent">0 cr</strong></div>
+          <div class="wallet-metric"><span>Net Ledger</span><strong id="wallet-net-change">0</strong></div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-header-row">
+          <h3>Transaction History</h3>
+          <span id="wallet-ledger-verification" class="integrity-note"></span>
+        </div>
+        <div id="wallet-ledger-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="confirm-modal-root"></div>
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>

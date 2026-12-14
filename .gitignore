@@ -1,0 +1,5 @@
+.netlify
+__pycache__/
+*.pyc
+better_together.db
+.DS_Store

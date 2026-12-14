@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BETTER TOGETHER. — Mentor Desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='9' fill='%234A6958'/%3E%3Ccircle cx='13' cy='16' r='5.5' stroke='%23F2F4F0' stroke-width='2.2'/%3E%3Ccircle cx='19' cy='16' r='5.5' stroke='%23A5C9B4' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='1.7' fill='%23F2F4F0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="mentor">
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container main-content">
+    <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite">
+      <span id="feedback-message"></span>
+      <button type="button" id="feedback-close" class="feedback-close" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <section class="app-section" aria-labelledby="mentor-desk-heading">
+      <header class="page-hero">
+        <div class="page-hero-title">
+          <span class="eyebrow-label"><span class="accent-dot" aria-hidden="true"></span>04 / Teaching Workspace</span>
+          <h2 id="mentor-desk-heading" class="editorial-heading">Mentor <em>Desk</em></h2>
+        </div>
+        <div class="page-hero-meta">
+          <p class="section-desc">Review incoming bookings in chronological order, mark started sessions completed, and publish new skill offers.</p>
+          <div id="mentor-summary-note" class="results-count"></div>
+        </div>
+      </header>
+
+      <div class="mentor-layout">
+        <div class="mentor-column">
+          <div class="card">
+            <div class="card-header-row">
+              <h3>Bookings on Your Offers</h3>
+              <span class="helper-muted">Sorted chronologically</span>
+            </div>
+            <div id="mentor-bookings-container"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3>Your Published Offers</h3>
+              <span id="mentor-offers-count" class="helper-muted"></span>
+            </div>
+            <div id="mentor-offers-list" class="mentor-offers-list"></div>
+          </div>
+        </div>
+
+        <aside class="mentor-column" aria-label="Create skill offer">
+          <div class="card">
+            <h3>Create a New Skill Offer</h3>
+            <p class="helper-muted form-intro">All fields and at least one future time slot are required.</p>
+            <form id="create-offer-form" novalidate>
+              <div class="form-group">
+                <label for="offer-title">Skill Title</label>
+                <input type="text" id="offer-title" class="text-input" maxlength="80" placeholder="e.g. Intro to Python Lists &amp; Dicts" required>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="offer-category">Category</label>
+                  <select id="offer-category" class="select-input" required>
+                    <option value="">Select category...</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Design">Design</option>
+                    <option value="Math & Science">Math &amp; Science</option>
+                    <option value="Languages">Languages</option>
+                    <option value="Career & Productivity">Career &amp; Productivity</option>
+                    <option value="Music & Media">Music &amp; Media</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="offer-difficulty">Difficulty</label>
+                  <select id="offer-difficulty" class="select-input" required>
+                    <option value="">Select level...</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="offer-duration">Duration (minutes)</label>
+                  <select id="offer-duration" class="select-input" required>
+                    <option value="30">30 minutes</option>
+                    <option value="60" selected>60 minutes</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="offer-cost">Credit Cost (1–5)</label>
+                  <input type="number" id="offer-cost" class="text-input" min="1" max="5" step="1" value="2" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="slots-header">
+                  <label>Future Time Slots</label>
+                  <button type="button" id="add-slot-btn" class="btn-link">+ Add time slot</button>
+                </div>
+                <div id="offer-slots-inputs" class="slot-inputs-list"></div>
+                <p class="field-hint">Choose dates and times strictly in the future.</p>
+              </div>
+
+              <div id="create-offer-error" class="inline-error hidden" role="alert"></div>
+
+              <button type="submit" id="publish-offer-btn" class="btn btn-primary btn-full">Publish Skill Offer</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="confirm-modal-root"></div>
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/mentor.js"></script>
+</body>
+</html>
